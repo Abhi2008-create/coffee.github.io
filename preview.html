@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuickFix Mobiles</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f8ff;
+    color: #222;
+}
+
+header {
+    background: #123c69;
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: #dcecff;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #0878d1;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    margin-top: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+section {
+    padding: 50px 20px;
+    text-align: center;
+}
+
+.services {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    width: 220px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.price {
+    color: #0878d1;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.faq-item {
+    background: white;
+    padding: 15px;
+    margin: 12px auto;
+    max-width: 600px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h2>QuickFix Mobiles</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#hours">Hours</a>
+        <a href="#faqs">FAQs</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <h1>Your phone, fixed the same day</h1>
+    <p>Fast, affordable and reliable mobile repairs.</p>
+
+    <button onclick="location.href='#services'">
+        See Our Services
+    </button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        QuickFix Mobiles provides friendly and affordable
+        mobile repair services for students and families.
+        We help keep your phone working perfectly.
+    </p>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+    <h2>Our Services</h2>
+    <br>
+
+    <div class="services">
+
+        <div class="card">
+            <h3>Screen Replacement</h3>
+            <p class="price">Rs. 1500</p>
+        </div>
+
+        <div class="card">
+            <h3>Battery Change</h3>
+            <p class="price">Rs. 800</p>
+        </div>
+
+        <div class="card">
+            <h3>Charging Port Repair</h3>
+            <p class="price">Rs. 500</p>
+        </div>
+
+        <div class="card">
+            <h3>Software Update</h3>
+            <p class="price">Rs. 300</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- OPENING HOURS -->
+<section id="hours">
+    <h2>Opening Hours</h2>
+    <p>Every Day: 10 AM – 8 PM</p>
+
+    <h3 id="status">Checking...</h3>
+</section>
+
+<!-- FAQS -->
+<section id="faqs">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+        <details>
+            <summary>Can I get my phone repaired on the same day?</summary>
+            <p>Yes! Many common repairs can be completed on the same day.</p>
+        </details>
+    </div>
+
+    <div class="faq-item">
+        <details>
+            <summary>Do I need an appointment?</summary>
+            <p>No, you can visit our shop during opening hours.</p>
+        </details>
+    </div>
+
+    <div class="faq-item">
+        <details>
+            <summary>Are your repair services affordable?</summary>
+            <p>Yes! We provide affordable repair services with clear pricing.</p>
+        </details>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Visit QuickFix Mobiles today!</p>
+    <p>Address: Add your shop address here</p>
+    <p>Phone: Add your phone number here</p>
+    <p>Open Every Day: 10 AM – 8 PM</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>&copy; 2026 QuickFix Mobiles. All Rights Reserved.</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+function checkStatus() {
+    const now = new Date();
+
+    const hour = now.getHours();
+
+    const status = document.getElementById("status");
+
+    if (hour >= 10 && hour < 20) {
+        status.innerHTML = "🟢 Open now";
+        status.style.color = "green";
+    } else {
+        status.innerHTML = "🔴 Closed";
+        status.style.color = "red";
+    }
+}
+
+checkStatus();
+
+setInterval(checkStatus, 60000);
+</script>
+
+</body>
+</html>
